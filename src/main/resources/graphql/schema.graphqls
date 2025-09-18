@@ -1,0 +1,53 @@
+type Query {
+    menuItems: [MenuItem!]!
+    availableMenuItems: [MenuItem!]!
+    menuItem(id: ID!): MenuItem
+    menuItemsByCategory(categoryId: ID!): [MenuItem!]!
+    categories: [Category!]!
+    category(id: ID!): Category
+}
+
+type Mutation {
+    createMenuItem(
+        name: String!
+        description: String
+        price: Float!
+        available: Boolean
+        imageUrl: String
+        categoryId: ID
+    ): MenuItem!
+
+    updateMenuItem(
+        id: ID!
+        name: String
+        description: String
+        price: Float
+        available: Boolean
+        imageUrl: String
+        categoryId: ID
+    ): MenuItem!
+
+    deleteMenuItem(id: ID!): Boolean!
+
+    createCategory(
+        name: String!
+        description: String
+    ): Category!
+}
+
+type MenuItem {
+    id: ID!
+    name: String!
+    description: String
+    price: Float!
+    available: Boolean!
+    imageUrl: String
+    category: Category
+}
+
+type Category {
+    id: ID!
+    name: String!
+    description: String
+    menuItems: [MenuItem!]!
+}
